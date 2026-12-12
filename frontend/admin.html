@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopHub | Admin Dashboard</title>
+    <link rel="stylesheet" href="/static/admin.css">
+</head>
+
+<body>
+
+    <div id="accessMessage">Verifying admin access...</div>
+
+    <div class="admin-layout" id="adminLayout" hidden>
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar">
+
+            <h2>🛍️ ShopHub</h2>
+            <p class="sidebar-label">ADMIN PANEL</p>
+
+            <nav>
+                <button onclick="showPage('dashboard')">
+                    📊 Dashboard
+                </button>
+
+                <button onclick="showPage('products')">
+                    📦 Products
+                </button>
+
+                <button onclick="showPage('orders')">
+                    🛒 Orders
+                </button>
+
+                <button onclick="showPage('inventory')">
+                    📋 Inventory
+                </button>
+
+                <a href="/">🏪 View Store</a>
+
+                <button onclick="logout()">🚪 Logout</button>
+            </nav>
+
+        </aside>
+
+        <!-- Main Content -->
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h2>Admin Dashboard</h2>
+                    <p id="adminName">Welcome, Admin</p>
+                </div>
+
+                <button onclick="refreshData()">
+                    ↻ Refresh
+                </button>
+            </header>
+
+            <!-- Dashboard -->
+
+            <section id="dashboard" class="page">
+
+                <h2>Dashboard Overview</h2>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <span>📦</span>
+                        <p>Total Products</p>
+                        <h2 id="totalProducts">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>🛒</span>
+                        <p>Total Orders</p>
+                        <h2 id="totalOrders">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>💰</span>
+                        <p>Total Order Value</p>
+                        <h2 id="totalRevenue">₹0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>⚠️</span>
+                        <p>Low Stock Products</p>
+                        <h2 id="lowStock">0</h2>
+                    </div>
+
+                </div>
+
+                <div class="panel">
+                    <h3>Order Status Overview</h3>
+                    <div id="statusChart"></div>
+                </div>
+
+                <div class="panel">
+                    <h3>Recent Orders</h3>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer ID</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recentOrders"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Product Management -->
+
+            <section id="products" class="page" hidden>
+
+                <div class="section-header">
+                    <h2>Product Management</h2>
+
+                    <button onclick="openProductModal()">
+                        + Add Product
+                    </button>
+                </div>
+
+                <div class="panel">
+
+                    <input type="search"
+                        id="productSearch"
+                        placeholder="Search products..."
+                        oninput="renderProducts()">
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Product</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Stock</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="productTable"></tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Order Management -->
+
+            <section id="orders" class="page" hidden>
+
+                <h2>Order Management</h2>
+
+                <div class="panel">
+
+                    <select id="orderFilter"
+                        onchange="renderOrders()">
+
+                        <option value="">All Orders</option>
+                        <option value="pending">Pending</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="shipped">Shipped</option>
+                        <option value="delivered">Delivered</option>
+
+                    </select>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer ID</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="orderTable"></tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Inventory -->
+
+            <section id="inventory" class="page" hidden>
+
+                <h2>Inventory Management</h2>
+
+                <div class="panel">
+
+                    <p>Products with 5 or fewer units are marked as low stock.</p>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Category</th>
+                                    <th>Available Stock</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="inventoryTable"></tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Add / Edit Product Modal -->
+
+    <div id="productModal" class="modal" hidden>
+
+        <div class="modal-content">
+
+            <div class="section-header">
+                <h2 id="modalTitle">Add Product</h2>
+                <button onclick="closeProductModal()">×</button>
+            </div>
+
+            <form id="productForm">
+
+                <input type="hidden" id="productId">
+
+                <label>Product Name</label>
+                <input id="productName" required
+                    minlength="2" maxlength="150">
+
+                <label>Description</label>
+                <textarea id="productDescription"
+                    rows="3"></textarea>
+
+                <label>Category</label>
+                <select id="productCategory" required>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Fashion">Fashion</option>
+                    <option value="Accessories">Accessories</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label>Price (₹)</label>
+                <input type="number" id="productPrice"
+                    min="0.01" max="99999999.99"
+                    step="0.01" required>
+
+                <label>Stock Quantity</label>
+                <input type="number" id="productStock"
+                    min="0" max="2147483647"
+                    step="1" required>
+
+                <label>Image URL (Optional)</label>
+                <input type="text" id="productImage"
+                    maxlength="500"
+                    placeholder="Image URL or /static/images/mouse.jpg">
+
+                <button type="submit" id="saveProductBtn">
+                    Save Product
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- Order Details Modal -->
+
+    <div id="orderModal" class="modal" hidden>
+
+        <div class="modal-content">
+
+            <div class="section-header">
+                <h2>Order Details</h2>
+                <button onclick="closeOrderModal()">×</button>
+            </div>
+
+            <div id="orderDetails"></div>
+
+        </div>
+
+    </div>
+
+    <div id="notification" role="status"></div>
+
+    <script src="/static/admin.js?v=2"></script>
+
+</body>
+</html>

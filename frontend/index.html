@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopHub | Smart Shopping</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    
+<header class="navbar">
+
+    <a href="/" class="logo">🛍️ ShopHub</a>
+
+    <nav>
+
+        <button onclick="showSection('home')">
+            Home
+        </button>
+
+        <button onclick="showOrders()">
+            My Orders
+        </button>
+
+        <button onclick="showCart()">
+            🛒 Cart (<span id="cartCount">0</span>)
+        </button>
+
+        <button id="loginBtn" onclick="openAuth()">
+            Login
+        </button>
+
+        <button id="adminLink"
+            onclick="window.location.href='/admin'"
+            hidden>
+            ⚙️ Admin Dashboard
+        </button>
+
+        <button id="logoutBtn"
+            onclick="logout()" hidden>
+            Logout
+        </button>
+
+    </nav>
+
+</header>
+
+
+    <div id="notification" role="status"></div>
+
+    <main>
+
+        <!-- Home Section -->
+
+        <section id="home">
+
+            <!-- Hero Section -->
+
+            <div class="hero">
+
+                <span class="hero-label">
+                    THE SMARTER WAY TO SHOP
+                </span>
+
+                <h1>Discover your next favorite.</h1>
+
+                <p>Explore quality products at great prices.</p>
+
+                <button onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">
+                    Shop Now →
+                </button>
+
+            </div>
+
+            <!-- Product Catalog -->
+
+            <div class="container" id="catalog">
+
+                <div class="section-heading">
+                    <h2>Explore Products</h2>
+                    <p>Find everything you need in one place.</p>
+                </div>
+
+                <!-- Updated Search and Filters -->
+
+                <form class="filters"
+                    onsubmit="event.preventDefault(); loadProducts();">
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="🔍 Search products..."
+                        aria-label="Search products"
+                        oninput="loadProducts()"
+                    >
+
+                    <select id="categoryFilter"
+                        aria-label="Product category"
+                        onchange="loadProducts()">
+
+                        <option value="">All Categories</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Fashion">Fashion</option>
+                        <option value="Accessories">Accessories</option>
+
+                    </select>
+
+                    <button type="submit">
+                        🔍 Search
+                    </button>
+
+                    <button type="button" class="reset-btn"
+                        onclick="resetFilters()">
+                        Reset
+                    </button>
+
+                </form>
+
+                <!-- Product Cards -->
+
+                <div id="productList" class="product-grid">
+                    <p>Loading products...</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Shopping Cart -->
+
+        <section id="cart" class="container" hidden>
+
+            <h2>🛒 Shopping Cart</h2>
+
+            <div id="cartItems"></div>
+
+            <div class="cart-summary">
+
+                <h3>Order Summary</h3>
+
+                <p>Total: ₹<span id="cartTotal">0.00</span></p>
+
+                <button onclick="clearCart()" class="danger">
+                    Clear Cart
+                </button>
+
+                <h3>Shipping Address</h3>
+
+                <textarea
+                    id="shippingAddress"
+                    placeholder="Enter your complete shipping address"
+                    rows="4"
+                    maxlength="500"></textarea>
+
+                <button onclick="checkout()">
+                    Place Order
+                </button>
+
+                <small>
+                    Demo checkout — no online payment required.
+                </small>
+
+            </div>
+
+        </section>
+
+        <!-- My Orders -->
+
+        <section id="orders" class="container" hidden>
+
+            <h2>📦 My Orders</h2>
+
+            <div id="orderList"></div>
+
+        </section>
+
+    </main>
+
+    <!-- Login and Registration Modal -->
+
+    <div id="authModal" class="modal" hidden>
+
+        <div class="modal-content">
+
+            <button class="close-btn" onclick="closeAuth()">
+                ×
+            </button>
+
+            <h2 id="authTitle">Welcome Back</h2>
+
+            <p id="authSubtitle">
+                Login to your ShopHub account
+            </p>
+
+            <form id="authForm">
+
+                <input
+                    type="text"
+                    id="authName"
+                    placeholder="Full Name"
+                    hidden
+                >
+
+                <input
+                    type="email"
+                    id="authEmail"
+                    placeholder="Email Address"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="authPassword"
+                    placeholder="Password"
+                    required
+                >
+
+                <button type="submit" id="authSubmit">
+                    Login
+                </button>
+
+            </form>
+
+            <p id="authSwitch">
+                Don't have an account?
+
+                <button onclick="toggleAuth()">
+                    Register
+                </button>
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <h3>🛍️ ShopHub</h3>
+
+        <p>Smart Shopping. Simple Experience.</p>
+
+        <p>© 2026 ShopHub | E-Commerce Portfolio Project</p>
+
+    </footer>
+
+   <script src="/static/script.js?v=4"></script>    
+
+</body>
+</html>
