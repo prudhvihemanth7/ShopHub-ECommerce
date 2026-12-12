@@ -2,6 +2,16 @@
 
 ShopHub is a full-stack e-commerce application built using FastAPI, MySQL, HTML, CSS, and JavaScript. It provides a customer shopping platform and a dedicated admin dashboard for managing products, orders, and inventory.
 
+
+## 🌐 Live Demo
+
+- [Live Website](https://shophub-ecommerce-zzve.onrender.com)
+- [API Documentation](https://shophub-ecommerce-zzve.onrender.com/docs)
+
+> Hosted on Render with TiDB Cloud database.
+> The first request may take some time due to free-tier hosting.
+
+
 ## 🚀 Features
 
 ### Customer Module
